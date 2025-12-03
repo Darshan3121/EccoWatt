@@ -1,0 +1,39 @@
+===========================================
+NETLIFY ENVIRONMENT VARIABLES
+===========================================
+
+Add these in: Netlify Dashboard → Your Site → Site settings → Environment variables
+
+ELECTRICITY_MAPS_API_KEY=SiJuPP6vHcWuceq5KNj9
+ELECTRICITY_MAPS_ZONE=IN
+ELECTRICITY_MAPS_BASE_URL=https://api-access.electricitymaps.com/free-tier/carbon-intensity/latest
+
+OPENWEATHER_API_KEY=5bedf2db2e6a887a19907e536f30705d
+OPENWEATHER_LAT=19.0760
+OPENWEATHER_LON=72.8777
+OPENWEATHER_BASE_URL=https://api.openweathermap.org/data/3.0/onecall
+
+OPEN_METEO_BASE_URL=https://api.open-meteo.com/v1/forecast
+OPEN_METEO_LAT=19.0760
+OPEN_METEO_LON=72.8777
+
+===========================================
+INSTRUCTIONS:
+===========================================
+
+1. After deployment, go to your Netlify site dashboard
+2. Navigate to: Site settings → Environment variables
+3. Click "Add a variable" for each variable above
+4. Set scope to "All scopes" (or "Production" if you prefer)
+5. Save each variable
+6. Trigger a new deployment (or wait for auto-deploy)
+
+Your APIs will work once these are set!
+
+
+
+
+
+
+
+

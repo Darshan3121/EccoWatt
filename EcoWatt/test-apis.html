@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EcoWatt API Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .test { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .success { background: #d4edda; }
+        .error { background: #f8d7da; }
+        pre { background: #f5f5f5; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>EcoWatt API Test</h1>
+    <p>Replace YOUR_SITE_URL with your Netlify site URL</p>
+    
+    <div id="results"></div>
+
+    <script>
+        const SITE_URL = 'YOUR_SITE_URL'; // Replace with your Netlify URL
+        
+        const apis = [
+            { name: 'Carbon', url: '/api/carbon' },
+            { name: 'Weather', url: '/api/weather' },
+            { name: 'IoT', url: '/api/iot' },
+            { name: 'Open-Meteo', url: '/api/open-meteo' }
+        ];
+
+        async function testAPI(name, url) {
+            const fullUrl = SITE_URL + url;
+            const div = document.createElement('div');
+            div.className = 'test';
+            div.innerHTML = `<h3>Testing ${name}...</h3><p>URL: ${fullUrl}</p>`;
+            document.getElementById('results').appendChild(div);
+
+            try {
+                const response = await fetch(fullUrl);
+                const data = await response.json();
+                
+                div.className += ' success';
+                div.innerHTML += `<p>✅ Status: ${response.status}</p>`;
+                div.innerHTML += `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                div.className += ' error';
+                div.innerHTML += `<p>❌ Error: ${error.message}</p>`;
+            }
+        }
+
+        apis.forEach(api => testAPI(api.name, api.url));
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

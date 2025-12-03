@@ -1,0 +1,32 @@
+[build]
+  publish = "frontend/dist"
+  functions = "netlify-functions"
+
+[[redirects]]
+  from = "/api/carbon"
+  to = "/.netlify/functions/carbon"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/weather"
+  to = "/.netlify/functions/weather"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/iot"
+  to = "/.netlify/functions/iot"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/open-meteo"
+  to = "/.netlify/functions/open-meteo"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
